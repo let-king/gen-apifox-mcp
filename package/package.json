@@ -1,0 +1,23 @@
+{
+  "name": "apifox-openapi-bridge",
+  "version": "0.1.0",
+  "description": "Local MCP bridge for generating, validating, normalizing, and importing OpenAPI specs into Apifox.",
+  "type": "module",
+  "bin": {
+    "apifox-openapi-bridge": "./src/server.js"
+  },
+  "scripts": {
+    "start": "node ./src/server.js",
+    "check": "node --check ./src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "openapi",
+    "apifox",
+    "api-design"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,66 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Todo API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.com"
+    }
+  ],
+  "paths": {
+    "/todos": {
+      "get": {
+        "summary": "List todos",
+        "operationId": "todo_get_todos",
+        "tags": ["todo"],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["code", "message", "data", "requestId"],
+                  "properties": {
+                    "code": { "type": "integer", "example": 0 },
+                    "message": { "type": "string", "example": "success" },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "page": { "type": "integer", "example": 1 },
+                        "pageSize": { "type": "integer", "example": 20 },
+                        "total": { "type": "integer", "example": 1 },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Todo"
+                          }
+                        }
+                      }
+                    },
+                    "requestId": { "type": "string", "example": "req_123456" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Todo": {
+        "type": "object",
+        "required": ["id", "title", "completed"],
+        "properties": {
+          "id": { "type": "string", "example": "todo_001" },
+          "title": { "type": "string", "example": "Prepare API docs" },
+          "completed": { "type": "boolean", "example": false }
+        }
+      }
+    }
+  }
+}

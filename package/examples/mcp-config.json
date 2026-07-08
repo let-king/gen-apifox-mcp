@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "apifox-openapi-bridge": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/apifox-openapi-bridge/src/server.js",
+        "--token",
+        "YOUR_APIFOX_TOKEN",
+        "--project-id",
+        "YOUR_APIFOX_PROJECT_ID",
+        "--import-url",
+        "YOUR_APIFOX_OPENAPI_IMPORT_ENDPOINT"
+      ]
+    }
+  }
+}
